@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friend Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <h1>🎮 FRIEND CHALLENGE</h1>
+      <p>LIBRE KITA PAG NANALO KA 😂</p>
+    </header>
+
+    <section class="score-box">
+      <h2>YOUR SCORE</h2>
+      <div id="score">0</div>
+      <p>Target: 80 points</p>
+      <div class="progress">
+        <div id="progress"></div>
+      </div>
+    </section>
+
+    <section id="home" class="panel">
+      <h2>Ready ka na ba?</h2>
+      <p>Dapat manalo ka sa dalawang laro</p>
+      <button onclick="showGame('number')">
+        🔢 NUMBER GUESSING
+      </button>
+      <button onclick="showGame('quiz')">
+        🧠 QUIZ CHALLENGE
+      </button>
+      <p class="small">Reach 80 points to unlock your surprise!</p>
+    </section>
+
+    <section id="number" class="panel hidden">
+      <h2>🔢 Number Guessing</h2>
+      <p>Hulaan ang secret number from 1 to 10.</p>
+      <p>You have 5 attempts!</p>
+
+      <input type="number" id="guess"
+        min="1" max="10" placeholder="Enter number">
+
+      <button onclick="checkGuess()">GUESS!</button>
+      <p id="numberMessage">Good luck!</p>
+      <p id="attempts">Attempts: 5</p>
+      <button class="back" onclick="showGame('home')">BACK</button>
+    </section>
+
+    <section id="quiz" class="panel hidden">
+      <h2>🧠 Quiz Challenge</h2>
+      <p id="questionNumber">Question 1/5</p>
+      <h3 id="question">Question goes here</h3>
+      <div id="choices"></div>
+      <p id="quizMessage"></p>
+      <button class="back" onclick="showGame('home')">BACK</button>
+    </section>
+
+    <section id="win" class="panel hidden">
+      <div class="trophy">🏆</div>
+      <h2>CONGRATULATIONS!</h2>
+      <p>You completed the challenge!</p>
+      <div class="prize">
+        ILIBRE MOKO, ULOL! 😂
+      </div>
+      <p>Walang atrasan. Hannah!</p>
+      <button onclick="location.reload()">PLAY AGAIN</button>
+    </section>
+
+    <footer>
+      Made for a special friend 😂
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
